@@ -1,0 +1,63 @@
+{
+    "DAV Lab": {
+      "PC1": ["Tableau.Tableau", "Microsoft.PowerBI"],
+      "PC2": ["Tableau.Tableau"],
+      "PC3": [],
+      "PC4": ["Microsoft.PowerBI"],
+      "PC5": ["Tableau.Tableau", "Microsoft.PowerBI"],
+      "PC6": [],
+      "PC7": ["Tableau.Tableau"],
+      "PC8": ["Tableau.Tableau", "Microsoft.PowerBI"],
+      "PC9": [],
+      "PC10": ["Microsoft.PowerBI"]
+    },
+    "Cloud Lab": {
+      "PC1": ["Amazon.AWSCLI"],
+      "PC2": [],
+      "PC3": [],
+      "PC4": ["Amazon.AWSCLI"],
+      "PC5": ["Amazon.AWSCLI"],
+      "PC6": [],
+      "PC7": ["Amazon.AWSCLI"],
+      "PC8": [],
+      "PC9": ["Amazon.AWSCLI"],
+      "PC10": []
+    },
+    "MAD Lab": {
+      "PC1": ["Google.AndroidStudio"],
+      "PC2": [],
+      "PC3": ["Google.AndroidStudio"],
+      "PC4": [],
+      "PC5": [],
+      "PC6": ["Google.AndroidStudio"],
+      "PC7": [],
+      "PC8": ["Google.AndroidStudio"],
+      "PC9": [],
+      "PC10": []
+    },
+    "MySQL Lab": {
+      "PC1": ["Oracle.MySQL", "Bitnami.XAMPP"],
+      "PC2": ["Oracle.MySQL"],
+      "PC3": [],
+      "PC4": ["Bitnami.XAMPP"],
+      "PC5": ["Oracle.MySQL", "Bitnami.XAMPP"],
+      "PC6": [],
+      "PC7": ["Oracle.MySQL"],
+      "PC8": [],
+      "PC9": ["Bitnami.XAMPP"],
+      "PC10": []
+    },
+    "DWDM Lab": {
+      "PC1": ["Cisco.PacketTracer"],
+      "PC2": [],
+      "PC3": ["Cisco.PacketTracer"],
+      "PC4": [],
+      "PC5": [],
+      "PC6": ["Cisco.PacketTracer"],
+      "PC7": [],
+      "PC8": [],
+      "PC9": ["Cisco.PacketTracer"],
+      "PC10": []
+    }
+  }
+  

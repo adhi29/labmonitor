@@ -1,0 +1,78 @@
+{
+    "DAV Lab": {
+      "class": "DAV",
+      "computers": [
+        { "name": "PC1", "hostname": "dav-pc-01" },
+        { "name": "PC2", "hostname": "dav-pc-02" },
+        { "name": "PC3", "hostname": "dav-pc-03" },
+        { "name": "PC4", "hostname": "dav-pc-04" },
+        { "name": "PC5", "hostname": "dav-pc-05" },
+        { "name": "PC6", "hostname": "dav-pc-06" },
+        { "name": "PC7", "hostname": "dav-pc-07" },
+        { "name": "PC8", "hostname": "dav-pc-08" },
+        { "name": "PC9", "hostname": "dav-pc-09" },
+        { "name": "PC10", "hostname": "dav-pc-10" }
+      ]
+    },
+    "Cloud Lab": {
+      "class": "Cloud Computing",
+      "computers": [
+        { "name": "PC1", "hostname": "cloud-pc-01" },
+        { "name": "PC2", "hostname": "cloud-pc-02" },
+        { "name": "PC3", "hostname": "cloud-pc-03" },
+        { "name": "PC4", "hostname": "cloud-pc-04" },
+        { "name": "PC5", "hostname": "cloud-pc-05" },
+        { "name": "PC6", "hostname": "cloud-pc-06" },
+        { "name": "PC7", "hostname": "cloud-pc-07" },
+        { "name": "PC8", "hostname": "cloud-pc-08" },
+        { "name": "PC9", "hostname": "cloud-pc-09" },
+        { "name": "PC10", "hostname": "cloud-pc-10" }
+      ]
+    },
+    "MAD Lab": {
+      "class": "MAD",
+      "computers": [
+        { "name": "PC1", "hostname": "mad-pc-01" },
+        { "name": "PC2", "hostname": "mad-pc-02" },
+        { "name": "PC3", "hostname": "mad-pc-03" },
+        { "name": "PC4", "hostname": "mad-pc-04" },
+        { "name": "PC5", "hostname": "mad-pc-05" },
+        { "name": "PC6", "hostname": "mad-pc-06" },
+        { "name": "PC7", "hostname": "mad-pc-07" },
+        { "name": "PC8", "hostname": "mad-pc-08" },
+        { "name": "PC9", "hostname": "mad-pc-09" },
+        { "name": "PC10", "hostname": "mad-pc-10" }
+      ]
+    },
+    "MySQL Lab": {
+      "class": "MySQL Internal",
+      "computers": [
+        { "name": "PC1", "hostname": "mysql-pc-01" },
+        { "name": "PC2", "hostname": "mysql-pc-02" },
+        { "name": "PC3", "hostname": "mysql-pc-03" },
+        { "name": "PC4", "hostname": "mysql-pc-04" },
+        { "name": "PC5", "hostname": "mysql-pc-05" },
+        { "name": "PC6", "hostname": "mysql-pc-06" },
+        { "name": "PC7", "hostname": "mysql-pc-07" },
+        { "name": "PC8", "hostname": "mysql-pc-08" },
+        { "name": "PC9", "hostname": "mysql-pc-09" },
+        { "name": "PC10", "hostname": "mysql-pc-10" }
+      ]
+    },
+    "DWDM Lab": {
+      "class": "DWDM",
+      "computers": [
+        { "name": "PC1", "hostname": "dwdm-pc-01" },
+        { "name": "PC2", "hostname": "dwdm-pc-02" },
+        { "name": "PC3", "hostname": "dwdm-pc-03" },
+        { "name": "PC4", "hostname": "dwdm-pc-04" },
+        { "name": "PC5", "hostname": "dwdm-pc-05" },
+        { "name": "PC6", "hostname": "dwdm-pc-06" },
+        { "name": "PC7", "hostname": "dwdm-pc-07" },
+        { "name": "PC8", "hostname": "dwdm-pc-08" },
+        { "name": "PC9", "hostname": "dwdm-pc-09" },
+        { "name": "PC10", "hostname": "dwdm-pc-10" }
+      ]
+    }
+  }
+  

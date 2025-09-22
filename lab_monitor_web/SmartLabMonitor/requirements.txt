@@ -1,0 +1,2 @@
+ mysql-connector-python
+# No external packages required for now\n

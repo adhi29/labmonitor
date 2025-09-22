@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab Recommender</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #1A1A2E;
+            --secondary-bg: #0F0F1A;
+            --card-bg: #1C1C36;
+            --accent-color: #E94560;
+            --info-accent-color: #00BCD4;
+            --text-primary: #E0E0E0;
+            --text-secondary: #B0B0C0;
+            --text-muted: #808090;
+            --border-color: #3F0071;
+            --success-color: #4CAF50;
+            --warning-color: #FFC107;
+            --danger-color: #F44336;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95rem; /* Reduced base font size */
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+        h3, h4, h5 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-color);
+            text-shadow: 0 0 8px rgba(233, 69, 96, 0.4);
+            margin-bottom: 1.25rem; /* Standardized heading margin */
+        }
+        h3 { font-size: 1.75rem; } /* Adjusted specific heading sizes */
+        h5 { font-size: 1.25rem; }
+
+        .container.py-4 {
+            background-color: var(--secondary-bg);
+            border-radius: 15px;
+            padding: 2.25rem !important; /* Reduced padding */
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--border-color);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem; /* Consistent spacing between main sections */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-link {
+            color: var(--info-accent-color);
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            margin-bottom: 0.75rem !important;
+            align-self: flex-start;
+            font-size: 0.9rem;
+        }
+        .btn-link:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+        .form-select, .form-control {
+            background-color: var(--card-bg);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 0.7rem 0.9rem; /* Reduced padding */
+            font-size: 0.9rem; /* Reduced font size */
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-select::placeholder, .form-control::placeholder {
+            color: var(--text-muted);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        .form-select:focus, .form-control:focus {
+            background-color: var(--card-bg);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.2rem rgba(233, 69, 96, 0.4);
+            color: var(--text-primary);
+        }
+        .form-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem; /* Reduced margin */
+            font-size: 0.95rem; /* Adjusted label font size */
+        }
+        .btn {
+            border-radius: 8px;
+            padding: 0.7rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+            border: 2px solid transparent;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 12px rgba(233, 69, 96, 0.5);
+        }
+        .btn-primary:hover {
+            background-color: #ff6b81;
+            border-color: #ff6b81;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(233, 69, 96, 0.7);
+        }
+        .btn-outline-info {
+            color: var(--info-accent-color);
+            border-color: var(--info-accent-color);
+            background-color: transparent;
+        }
+        .btn-outline-info:hover {
+            background-color: var(--info-accent-color);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 0 12px rgba(0, 188, 212, 0.5);
+        }
+        .alert {
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            text-shadow: none;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1rem 1.25rem;
+            font-size: 0.95rem;
+        }
+        .alert-success { background-color: rgba(76, 175, 80, 0.25); color: var(--success-color); border-left: 5px solid var(--success-color); }
+        .alert-warning { background-color: rgba(255, 193, 7, 0.25); color: var(--warning-color); border-left: 5px solid var(--warning-color); }
+        .alert-danger { background-color: rgba(244, 67, 54, 0.25); color: var(--danger-color); border-left: 5px solid var(--danger-color); }
+        .alert-info { background-color: rgba(0, 188, 212, 0.25); color: var(--info-accent-color); border-left: 5px solid var(--info-accent-color); }
+
+        .btn-outline-primary {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+            background-color: transparent;
+        }
+        .btn-outline-primary:hover {
+            background-color: var(--accent-color);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(233, 69, 96, 0.6);
+        }
+        hr {
+            border-top: 1px solid var(--border-color);
+            opacity: 0.8;
+            margin-top: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        ul li {
+            background-color: var(--card-bg);
+            margin-bottom: 0.6rem;
+            padding: 0.8rem 1.2rem; /* Reduced padding */
+            border-radius: 8px;
+            border-left: 4px solid var(--info-accent-color);
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+            font-size: 0.9rem; /* Reduced list item font size */
+        }
+        ul li:hover {
+            transform: translateX(5px);
+            border-color: var(--accent-color);
+        }
+        .text-success {
+            color: var(--success-color) !important;
+        }
+        .text-danger {
+            color: var(--danger-color) !important;
+        }
+        .card-form {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .card-form .form-group {
+            margin-bottom: 0;
+        }
+        .card-body h6 {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem; /* Adjusted h6 size */
+        }
+        .card-body ul {
+            margin-top: 0.4rem;
+        }
+        /* Material Icons */
+        .material-icons {
+            vertical-align: middle;
+            font-size: 1.1rem;
+            filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.3));
+        }
+        .h3 .material-icons, h5 .material-icons { filter: drop-shadow(0 0 6px var(--accent-color)); }
+    </style>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="container py-4">
+
+    <h3><span class="material-icons me-2">psychology</span>Smart Lab Recommender</h3>
+    <a href="/" class="btn btn-link">← Back to Dashboard</a>
+
+    <div class="card-form mb-4 mt-3">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label" for="subject-select">Select Subject:</label>
+                <select name="subject" id="subject-select" class="form-select w-75" required>
+                    <option value="" selected>-- Choose subject --</option>
+                    {% for sub in subjects %}
+                        <option value="{{ sub }}" {% if subject == sub %}selected{% endif %}>{{ sub }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label" for="software-select">Or Select Specific Software:</label>
+                <select name="software" id="software-select" class="form-select w-75">
+                    <option value="">-- Choose software (optional) --</option>
+                    {% for sw in all_softwares %}
+                        <option value="{{ sw }}" {% if selected_software == sw %}selected{% endif %}>{{ sw }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="d-flex gap-3">
+                <button type="submit" name="action" value="recommend" class="btn btn-primary"><span class="material-icons">search</span>Recommend Lab</button>
+                <button type="submit" name="action" value="view_all" class="btn btn-outline-info"><span class="material-icons">bar_chart</span>View All Suitable PCs</button>
+            </div>
+        </form>
+    </div>
+
+    {% if best_lab %}
+        <div class="alert alert-success">
+            ✅ <strong>{{ best_lab.name }}</strong> is the most ready lab for <strong>{{ subject }}</strong>.
+        </div>
+
+        {% if not_ready_pcs %}
+            <div class="alert alert-warning">
+                ⚠️ Some PCs in <strong>{{ best_lab.name }}</strong> are missing required software:
+            </div>
+            <ul class="mb-4">
+                {% for pc in not_ready_pcs %}
+                    <li><strong>{{ pc.hostname }}</strong>: Missing → <span class="text-danger">{{ pc.missing | join(', ') }}</span></li>
+                {% endfor %}
+            </ul>
+
+            <form action="/trigger_install_lab" method="POST" class="w-100">
+                <input type="hidden" name="lab_id" value="{{ best_lab.id }}">
+                <button type="submit" class="btn btn-outline-primary w-100"><span class="material-icons">construction</span>Fix Missing Software in {{ best_lab.name }}</button>
+            </form>
+        {% else %}
+            <p class="text-success fs-5">🎉 All PCs are ready in this lab!</p>
+        {% endif %}
+    {% endif %}
+
+    {% if all_ready_pcs_by_lab %}
+        <hr>
+        <h5 class="mt-4 mb-3">
+            <span class="material-icons me-2">check_circle_outline</span>PCs with <strong>{{ selected_software }}</strong> installed (Grouped by Lab):
+        </h5>
+        {% for lab_name, pcs in all_ready_pcs_by_lab.items() %}
+            <div class="card mb-3">
+                <div class="card-body py-3">
+                    <h6 class="card-title text-success">{{ lab_name }}:</h6>
+                    <ul class="list-unstyled mb-0">
+                        {% for pc in pcs %}
+                            <li>- {{ pc }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endfor %}
+    {% elif request.method == 'POST' and selected_software %}
+        <div class="alert alert-warning mt-3"><span class="material-icons me-1">sentiment_dissatisfied</span>No PCs found with <strong>{{ selected_software }}</strong>.</div>
+    {% elif request.method == 'POST' and not best_lab and subject %}
+        <div class="alert alert-danger mt-3"><span class="material-icons me-1">error_outline</span>No labs found for the selected subject.</div>
+    {% endif %}
+
+</body>
+</html>

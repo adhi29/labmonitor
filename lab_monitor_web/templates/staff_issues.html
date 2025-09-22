@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Issue Tracker</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #1A1A2E;
+            --secondary-bg: #0F0F1A;
+            --card-bg: #1C1C36;
+            --accent-color: #E94560;
+            --info-accent-color: #00BCD4;
+            --text-primary: #E0E0E0;
+            --text-secondary: #B0B0C0;
+            --text-muted: #808090;
+            --border-color: #3F0071;
+            --success-color: #4CAF50;
+            --warning-color: #FFC107;
+            --danger-color: #F44336;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95rem; /* Reduced base font size */
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+        h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-color);
+            margin-bottom: 1.25rem; /* Reduced margin */
+            text-shadow: 0 0 8px rgba(233, 69, 96, 0.4);
+            font-size: 1.75rem; /* Adjusted heading size */
+        }
+        .container.py-4 {
+            background-color: var(--secondary-bg);
+            border-radius: 15px;
+            padding: 2.25rem !important; /* Reduced padding */
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--border-color);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem; /* Reduced gap */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-outline-primary {
+            color: var(--info-accent-color);
+            border-color: var(--info-accent-color);
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.9rem;
+            padding: 0.7rem 1.2rem;
+        }
+        .btn-outline-primary:hover {
+            background-color: var(--info-accent-color);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.6);
+        }
+        .alert {
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            text-shadow: none;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1rem 1.25rem;
+            font-size: 0.95rem;
+        }
+        .alert-success { background-color: rgba(76, 175, 80, 0.25); color: var(--success-color); border-left: 5px solid var(--success-color); }
+        .alert-danger { background-color: rgba(244, 67, 54, 0.25); color: var(--danger-color); border-left: 5px solid var(--danger-color); }
+        .alert-info { background-color: rgba(0, 188, 212, 0.25); color: var(--info-accent-color); border-left: 5px solid var(--info-accent-color); }
+        .table {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            width: 100%;
+        }
+        .table thead th {
+            background-color: #0b2241;
+            color: var(--info-accent-color);
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            padding: 0.9rem 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            text-shadow: 0 0 4px rgba(0, 188, 212, 0.2);
+            font-size: 0.9rem;
+        }
+        .table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+        .table tbody tr:hover {
+            background-color: #252545;
+        }
+        .table td, .table th {
+            padding: 0.75rem 1rem;
+            vertical-align: middle;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .form-control {
+            background-color: var(--secondary-bg);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 0.7rem 0.9rem;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-control::placeholder {
+            color: var(--text-muted);
+            opacity: 0.8;
+            font-size: 0.85rem;
+        }
+        .form-control:focus {
+            background-color: var(--secondary-bg);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.2rem rgba(233, 69, 96, 0.4);
+            color: var(--text-primary);
+        }
+        .btn-success {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.6rem 1rem; /* Adjusted padding for smaller button */
+            font-size: 0.85rem; /* Adjusted font size for smaller button */
+        }
+        .btn-success:hover {
+            background-color: #66bb6a;
+            border-color: #66bb6a;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+        }
+        .text-success {
+            color: var(--success-color) !important;
+            font-weight: 600;
+        }
+        .badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75em; /* Adjusted badge font size */
+            padding: 0.5em 0.8em; /* Adjusted badge padding */
+            border-radius: 5px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+        }
+        .bg-success { background-color: var(--success-color) !important; }
+        .bg-info { background-color: var(--info-accent-color) !important; }
+        .bg-warning { background-color: var(--warning-color) !important; color: #333 !important; }
+        /* Material Icons */
+        .material-icons {
+            vertical-align: middle;
+            font-size: 1.1rem;
+            filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.3));
+        }
+        .h3 .material-icons { filter: drop-shadow(0 0 6px var(--accent-color)); }
+    </style>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3><span class="material-icons me-2">engineering</span>Issues in My Assigned Labs</h3>
+        <a href="/" class="btn btn-sm btn-outline-primary">← Back to Dashboard</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-3">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% if issues %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Lab</th>
+                        <th>PC</th>
+                        <th>Issue Type</th>
+                        <th>Description</th>
+                        <th>Reported On</th>
+                        <th>Status</th>
+                        <th>Fix Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for issue in issues %}
+                        <tr>
+                            <td>{{ issue.lab_name }}</td>
+                            <td>{{ issue.pc_name }}</td>
+                            <td>{{ issue.issue_type }}</td>
+                            <td>{{ issue.description }}</td>
+                            <td>{{ issue.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>
+                                {% if issue.status == 'Resolved' %}
+                                    <span class="badge bg-success">{{ issue.status }}</span>
+                                {% elif issue.status == 'Fixed by Staff' %}
+                                    <span class="badge bg-info">{{ issue.status }}</span>
+                                {% else %}
+                                    <span class="badge bg-warning">{{ issue.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if issue.status != 'Resolved' %}
+                                    <form method="POST" action="/staff_mark_fixed" class="d-flex gap-2 align-items-center">
+                                        <input type="hidden" name="issue_id" value="{{ issue.id }}">
+                                        <input type="text" name="remark" placeholder="Fix remark" class="form-control form-control-sm flex-grow-1" required>
+                                        <button type="submit" class="btn btn-sm btn-success flex-shrink-0"><span class="material-icons" style="font-size: 0.9rem;">check</span>Mark Fixed</button>
+                                    </form>
+                                {% else %}
+                                    <span class="text-success">✔ Already Resolved</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted alert alert-info mt-4"><span class="material-icons me-1">info</span>No issues reported in your assigned labs.</p>
+    {% endif %}
+
+</body>
+</html>
